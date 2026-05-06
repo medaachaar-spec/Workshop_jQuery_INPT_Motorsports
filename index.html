@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>INPT Motorsports Club</title>
+    <title>INPT Motorsports Club - jQuery Workshop</title>
 
-    <!-- Bootstrap CSS CDN -->
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     
-    <!-- Bootstrap Icons CDN -->
+    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     
     <!-- Custom CSS -->
@@ -16,14 +16,17 @@
 </head>
 
 <body>
-<script>
-    const F1_IMG = "https://commons.wikimedia.org/wiki/Special:FilePath/2022_Formula_One_car_at_the_2021_British_Grand_Prix_(51350002179).jpg";
-    const PORSCHE_IMG = "https://commons.wikimedia.org/wiki/Special:FilePath/Porsche_911_991.2_GT3_RS.jpg";
-    const MERCEDES_IMG = "https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes_AMG_GT_GT3.jpg";
-    const GT4_IMG = "https://commons.wikimedia.org/wiki/Special:FilePath/2022_Porsche_Cayman_GT4.jpg";
-</script>
+
+    <!-- Scroll progress bar -->
+    <div id="scrollProgress"></div>
+
+    <!-- Announcement banner -->
+    <div id="announcementBanner">
+        🏁 Welcome to the INPT Motorsports Club jQuery Experience!
+    </div>
+
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
         <div class="container">
             <a class="navbar-brand fw-bold" href="#home">
                 <i class="bi bi-speedometer2"></i> INPT Motorsports Club
@@ -43,14 +46,18 @@
                     <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
                     <li class="nav-item"><a class="nav-link" href="#join">Join Us</a></li>
                 </ul>
+
+                <button id="darkModeBtn" class="btn btn-outline-light ms-lg-3 mt-2 mt-lg-0">
+                    Dark Mode
+                </button>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <header id="home" class="hero-section d-flex align-items-center text-center text-white">
-        <div class="container">
-            <h1 class="display-3 fw-bold">INPT Motorsports Club</h1>
+        <div class="container hero-content">
+            <h1 id="heroTitle" class="display-3 fw-bold">INPT Motorsports Club</h1>
 
             <p class="lead mt-3">
                 Driven by Passion, Powered by Innovation.
@@ -65,7 +72,7 @@
     </header>
 
     <!-- About Section -->
-    <section id="about" class="py-5">
+    <section id="about" class="py-5 fade-section">
         <div class="container">
             <div class="row align-items-center g-4">
 
@@ -78,7 +85,7 @@
                     </p>
 
                     <p>
-                        Our goal is to create a space where students can share their passion for cars while discovering the technical aspects behind motorsport performance, such as aerodynamics, telemetry, race strategy, and vehicle design.
+                        Our goal is to create a space where students can share their passion for cars while discovering the technical aspects behind motorsport performance.
                     </p>
 
                     <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#aboutModal">
@@ -88,39 +95,22 @@
 
                 <div class="col-md-6">
                     <div id="motorsportCarousel" class="carousel slide shadow rounded" data-bs-ride="carousel">
-
                         <div class="carousel-inner rounded">
 
                             <div class="carousel-item active">
-                                <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Ferrari%27s_Charles_Leclerc_battles_for_the_podium_with_Mercedes%27_Lewis_Hamilton_at_the_2022_British_Grand_Prix_at_Silverstone._%2852196620083%29.jpg" class="d-block w-100" alt="Formula 1 racing car">
-                                <div class="carousel-caption d-none d-md-block">
-                                    <h5>Formula 1</h5>
-                                    <p>Speed, strategy, aerodynamics, and racing innovation.</p>
-                                </div>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2022_Formula_One_car_at_the_2021_British_Grand_Prix_(51350002179).jpg" class="d-block w-100" alt="Formula 1 racing car">
                             </div>
 
                             <div class="carousel-item">
-                                <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Porsche_911_992_GT3_RS.jpg" class="d-block w-100" alt="Porsche 911 GT3 RS">
-                                <div class="carousel-caption d-none d-md-block">
-                                    <h5>Porsche 911 GT3 RS</h5>
-                                    <p>Track performance, precision, and automotive passion.</p>
-                                </div>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Porsche_911_991.2_GT3_RS.jpg" class="d-block w-100" alt="Porsche 911 GT3 RS">
                             </div>
 
                             <div class="carousel-item">
-                                <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Mercedes-AMG_GT3_IMG_0767.jpg" class="d-block w-100" alt="Mercedes AMG GT3">
-                                <div class="carousel-caption d-none d-md-block">
-                                    <h5>Mercedes-AMG GT3</h5>
-                                    <p>GT racing, endurance, and engineering excellence.</p>
-                                </div>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes_AMG_GT_GT3.jpg" class="d-block w-100" alt="Mercedes AMG GT3">
                             </div>
 
                             <div class="carousel-item">
-                                <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/2022_Porsche_Cayman_GT4.jpg" class="d-block w-100" alt="Porsche Cayman GT4">
-                                <div class="carousel-caption d-none d-md-block">
-                                    <h5>Porsche Cayman GT4</h5>
-                                    <p>Accessible racing, race craft, and motorsport spirit.</p>
-                                </div>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2022_Porsche_Cayman_GT4.jpg" class="d-block w-100" alt="Porsche Cayman GT4">
                             </div>
 
                         </div>
@@ -141,7 +131,7 @@
     </section>
 
     <!-- Categories Section -->
-    <section id="categories" class="py-5 bg-light">
+    <section id="categories" class="py-5 bg-light fade-section">
         <div class="container">
             <h2 class="text-center section-title mb-4">Motorsport Categories</h2>
 
@@ -149,52 +139,44 @@
 
                 <div class="col-md-3 col-sm-6">
                     <div class="card h-100 shadow-sm category-card">
-                        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Ferrari%27s_Charles_Leclerc_battles_for_the_podium_with_Mercedes%27_Lewis_Hamilton_at_the_2022_British_Grand_Prix_at_Silverstone._%2852196620083%29.jpg" class="card-img-top" alt="Formula 1">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2022_Formula_One_car_at_the_2021_British_Grand_Prix_(51350002179).jpg" class="card-img-top" alt="Formula 1">
                         <div class="card-body text-center">
                             <i class="bi bi-lightning-charge-fill icon-box"></i>
                             <h5 class="card-title mt-3">Formula 1</h5>
-                            <p class="card-text">
-                                Explore strategy, tire management, aerodynamics, hybrid power units, and race performance.
-                            </p>
+                            <p class="card-text">Explore strategy, aerodynamics, hybrid power units, and race performance.</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-md-3 col-sm-6">
                     <div class="card h-100 shadow-sm category-card">
-                        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Porsche_911_992_GT3_RS.jpg" class="card-img-top" alt="Porsche 911 GT3 RS">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Porsche_911_991.2_GT3_RS.jpg" class="card-img-top" alt="Porsche 911 GT3 RS">
                         <div class="card-body text-center">
                             <i class="bi bi-car-front-fill icon-box"></i>
-                            <h5 class="card-title mt-3">Porsche 911 GT3 RS</h5>
-                            <p class="card-text">
-                                Discover track-focused engineering, precision driving, performance, and racing culture.
-                            </p>
+                            <h5 class="card-title mt-3">Porsche GT3</h5>
+                            <p class="card-text">Discover track-focused engineering, precision driving, and racing culture.</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-md-3 col-sm-6">
                     <div class="card h-100 shadow-sm category-card">
-                        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Mercedes-AMG_GT3_IMG_0767.jpg" class="card-img-top" alt="Mercedes AMG GT3">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes_AMG_GT_GT3.jpg" class="card-img-top" alt="Mercedes AMG GT3">
                         <div class="card-body text-center">
                             <i class="bi bi-stopwatch-fill icon-box"></i>
                             <h5 class="card-title mt-3">Mercedes-AMG GT3</h5>
-                            <p class="card-text">
-                                Learn about GT3 endurance racing, teamwork, driver changes, pit strategy, and performance.
-                            </p>
+                            <p class="card-text">Learn about endurance racing, teamwork, pit strategy, and performance.</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-md-3 col-sm-6">
-                    <div class="card h-100 shadow-sm category-card">
-                        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/2022_Porsche_Cayman_GT4.jpg" class="card-img-top" alt="Porsche Cayman GT4">
+                    <div class="card h-100 shadow-sm category-card competition-card">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2022_Porsche_Cayman_GT4.jpg" class="card-img-top" alt="Porsche Cayman GT4">
                         <div class="card-body text-center">
                             <i class="bi bi-flag-fill icon-box"></i>
                             <h5 class="card-title mt-3">GT4 Racing</h5>
-                            <p class="card-text">
-                                Explore accessible racing, sports car competition, race craft, and motorsport passion.
-                            </p>
+                            <p class="card-text">Explore accessible racing, sports car competition, and motorsport passion.</p>
                         </div>
                     </div>
                 </div>
@@ -204,77 +186,76 @@
     </section>
 
     <!-- Activities Section -->
-    <section id="activities" class="py-5">
+    <section id="activities" class="py-5 fade-section">
         <div class="container">
             <h2 class="text-center section-title mb-4">Our Activities</h2>
 
-            <div class="row g-4">
+            <div class="text-center mb-4">
+                <button id="toggleActivities" class="btn btn-outline-danger me-2">Hide / Show Activities</button>
+                <button id="addActivity" class="btn btn-danger">Add New Activity</button>
+            </div>
 
-                <div class="col-md-6 col-lg-3">
+            <div id="activityCounter" class="text-center fw-bold mb-3"></div>
+
+            <div id="activitiesRow" class="row g-4">
+
+                <div class="col-md-6 col-lg-3 activity-item">
                     <div class="card activity-card h-100">
                         <div class="card-body">
                             <h5 class="card-title">Race Watch Parties</h5>
-                            <p class="card-text">
-                                Group viewing sessions for major F1, GT3, GT4, endurance races, and motorsport events.
-                            </p>
+                            <p class="card-text">Group viewing sessions for major F1, GT3, GT4, and endurance races.</p>
+                            <button class="btn btn-sm btn-outline-danger parentBtn">Style Parent</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-lg-3 activity-item">
                     <div class="card activity-card h-100">
                         <div class="card-body">
                             <h5 class="card-title">Sim Racing Challenges</h5>
-                            <p class="card-text">
-                                Friendly competitions and time trial events using racing simulators and racing games.
-                            </p>
+                            <p class="card-text">Friendly competitions and time trial events using racing simulators.</p>
+                            <button class="btn btn-sm btn-outline-danger parentBtn">Style Parent</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-lg-3 activity-item">
                     <div class="card activity-card h-100">
                         <div class="card-body">
                             <h5 class="card-title">Technical Talks</h5>
-                            <p class="card-text">
-                                Presentations about aerodynamics, telemetry, engines, tires, data, and race strategy.
-                            </p>
+                            <p class="card-text">Presentations about aerodynamics, telemetry, data, and race strategy.</p>
+                            <button class="btn btn-sm btn-outline-danger parentBtn">Style Parent</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-lg-3 activity-item">
                     <div class="card activity-card h-100">
                         <div class="card-body">
                             <h5 class="card-title">Karting Days</h5>
-                            <p class="card-text">
-                                Real-life karting events to experience racing spirit, competition, and teamwork.
-                            </p>
+                            <p class="card-text">Real-life karting events to experience racing spirit and teamwork.</p>
+                            <button class="btn btn-sm btn-outline-danger parentBtn">Style Parent</button>
                         </div>
                     </div>
                 </div>
 
             </div>
-
         </div>
     </section>
 
     <!-- Events Section -->
-    <section id="events" class="py-5 bg-dark text-white">
+    <section id="events" class="py-5 bg-dark text-white fade-section">
         <div class="container">
-            <h2 class="text-center mb-4">Upcoming Events</h2>
+            <h2 class="text-center mb-4 section-title text-white">Upcoming Events</h2>
 
             <div class="row g-4">
 
                 <div class="col-md-4">
-                    <div class="card event-card text-dark h-100">
-                        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Ferrari%27s_Charles_Leclerc_battles_for_the_podium_with_Mercedes%27_Lewis_Hamilton_at_the_2022_British_Grand_Prix_at_Silverstone._%2852196620083%29.jpg" class="card-img-top" alt="F1 event">
+                    <div class="card event-card text-dark h-100 competition-card">
                         <div class="card-body">
                             <span class="badge bg-danger mb-2">Race Day</span>
                             <h5 class="card-title">F1 Grand Prix Watch Party</h5>
-                            <p class="card-text">
-                                Watch the race together and discuss pit stops, tire strategy, and team decisions.
-                            </p>
+                            <p class="card-text">Watch the race together and discuss pit stops, tire strategy, and team decisions.</p>
                             <p class="text-muted">Date: May 18, 2026</p>
                         </div>
                     </div>
@@ -282,13 +263,10 @@
 
                 <div class="col-md-4">
                     <div class="card event-card text-dark h-100">
-                        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Mercedes-AMG_GT3_IMG_0767.jpg" class="card-img-top" alt="GT3 endurance night">
                         <div class="card-body">
                             <span class="badge bg-danger mb-2">Endurance</span>
                             <h5 class="card-title">GT3 Endurance Racing Night</h5>
-                            <p class="card-text">
-                                Discover endurance racing, driver changes, race management, and GT3 performance.
-                            </p>
+                            <p class="card-text">Discover endurance racing, driver changes, race management, and GT3 performance.</p>
                             <p class="text-muted">Date: May 25, 2026</p>
                         </div>
                     </div>
@@ -296,77 +274,76 @@
 
                 <div class="col-md-4">
                     <div class="card event-card text-dark h-100">
-                        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Porsche_911_992_GT3_RS.jpg" class="card-img-top" alt="Automotive engineering talk">
                         <div class="card-body">
                             <span class="badge bg-danger mb-2">Workshop</span>
                             <h5 class="card-title">Automotive Engineering Talk</h5>
-                            <p class="card-text">
-                                Learn about aerodynamics, telemetry, car setup, performance, and racing data.
-                            </p>
+                            <p class="card-text">Learn about aerodynamics, telemetry, car setup, performance, and racing data.</p>
                             <p class="text-muted">Date: June 2, 2026</p>
                         </div>
                     </div>
                 </div>
 
             </div>
-
         </div>
     </section>
 
     <!-- Team Section -->
-    <section id="team" class="py-5">
+    <section id="team" class="py-5 fade-section">
         <div class="container">
             <h2 class="text-center section-title mb-4">Team Members</h2>
 
             <div class="row g-4">
 
-                <div class="col-md-3 col-sm-6">
-                    <div class="card team-card text-center h-100 shadow-sm">
+                <div class="col-md-3 col-sm-6 team-item">
+                    <div class="card team-card text-center h-100 shadow-sm leader-card">
                         <div class="card-body">
                             <i class="bi bi-person-circle team-icon"></i>
-                            <h5 class="mt-3">President</h5>
-                            <p>Leads the club and coordinates activities.</p>
+                            <h5 class="mt-3">Dr. Hassan Farsi</h5>
+                            <p>Leader and supervisor of the club.</p>
+                            <button class="btn btn-sm btn-danger delete-member">Delete</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-md-3 col-sm-6">
+                <div class="col-md-3 col-sm-6 team-item">
                     <div class="card team-card text-center h-100 shadow-sm">
                         <div class="card-body">
                             <i class="bi bi-calendar-event team-icon"></i>
                             <h5 class="mt-3">Events Manager</h5>
                             <p>Organizes watch parties, karting days, and competitions.</p>
+                            <button class="btn btn-sm btn-danger delete-member">Delete</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-md-3 col-sm-6">
+                <div class="col-md-3 col-sm-6 team-item">
                     <div class="card team-card text-center h-100 shadow-sm">
                         <div class="card-body">
                             <i class="bi bi-cpu team-icon"></i>
                             <h5 class="mt-3">Technical Lead</h5>
                             <p>Prepares workshops about racing technology.</p>
+                            <button class="btn btn-sm btn-danger delete-member">Delete</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-md-3 col-sm-6">
+                <div class="col-md-3 col-sm-6 team-item">
                     <div class="card team-card text-center h-100 shadow-sm">
                         <div class="card-body">
                             <i class="bi bi-camera team-icon"></i>
                             <h5 class="mt-3">Media Manager</h5>
                             <p>Manages posters, communication, and social media.</p>
+                            <button class="btn btn-sm btn-danger delete-member">Delete</button>
                         </div>
                     </div>
                 </div>
 
             </div>
-
         </div>
     </section>
 
     <!-- Join Section -->
-    <section id="join" class="py-5 bg-light">
+    <section id="join" class="py-5 bg-light fade-section">
         <div class="container">
             <h2 class="text-center section-title mb-4">Join the Club</h2>
 
@@ -418,7 +395,6 @@
     <!-- About Modal -->
     <div class="modal fade" id="aboutModal" tabindex="-1">
         <div class="modal-dialog">
-
             <div class="modal-content">
 
                 <div class="modal-header bg-danger text-white">
@@ -429,9 +405,7 @@
                 <div class="modal-body">
                     <p>
                         INPT Motorsports Club connects motorsport passion with engineering and technology.
-                        Members can participate in race discussions, sim racing competitions, technical talks, and automotive culture events.
                     </p>
-
                     <p>
                         The club focuses on speed, teamwork, innovation, car culture, and learning.
                     </p>
@@ -442,7 +416,29 @@
                 </div>
 
             </div>
+        </div>
+    </div>
 
+    <!-- jQuery Popup -->
+    <div id="jqueryPopup">
+        <div class="popup-content">
+            <h4>Special Announcement</h4>
+            <p>Do not forget to join our next Sim Racing Challenge!</p>
+            <button id="closePopup" class="btn btn-danger">Close</button>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- Lock Overlay -->
+    <div id="lockOverlay">
+        <div class="lock-box">
+            <h3>Scroll Locked</h3>
+            <p>You have reached 300px of scrolling. Click below to unlock the page.</p>
+            <button id="unlockBtn" class="btn btn-danger">Unlock Page</button>
         </div>
     </div>
 
@@ -456,10 +452,10 @@
             </p>
 
             <div>
-                <i class="bi bi-instagram mx-2"></i>
-                <i class="bi bi-facebook mx-2"></i>
-                <i class="bi bi-github mx-2"></i>
-                <i class="bi bi-envelope mx-2"></i>
+                <i class="bi bi-instagram mx-2 social-icon" title="Instagram"></i>
+                <i class="bi bi-facebook mx-2 social-icon" title="Facebook"></i>
+                <i class="bi bi-github mx-2 social-icon" title="GitHub"></i>
+                <i class="bi bi-envelope mx-2 social-icon" title="Email"></i>
             </div>
 
             <p class="mt-3 mb-0">
@@ -468,7 +464,10 @@
         </div>
     </footer>
 
-    <!-- Bootstrap JS CDN -->
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Custom JS -->
